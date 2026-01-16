@@ -1,0 +1,1 @@
+Namespace(sh_degree=3, source_path='/home/user/gaussian-splatting-W/data', model_path='./output/6e5a3992-d', images='images', resolution=2, white_background=False, data_device='cuda', eval=False)

@@ -3,6 +3,10 @@ use web_time::Duration;
 use std::ops::RangeInclusive;
 #[cfg(not(target_arch = "wasm32"))]
 use std::time::Duration;
+#[cfg(not(target_arch = "wasm32"))]
+use std::collections::HashMap;
+#[cfg(not(target_arch = "wasm32"))]
+use std::sync::Mutex;
 
 #[cfg(not(target_arch = "wasm32"))]
 use crate::renderer::DEFAULT_KERNEL_SIZE;
@@ -21,7 +25,7 @@ use egui::{emath::Numeric, Color32, RichText};
 use egui_plot::{Legend, PlotPoints};
 
 pub(crate) fn ui(state: &mut WindowContext) -> bool {
-    let ctx = state.ui_renderer.winit.egui_ctx();
+    let ctx = state.ui_renderer.winit.egui_ctx().clone();
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(stopwatch) = state.stopwatch.as_mut() {
         let durations = pollster::block_on(
@@ -45,7 +49,7 @@ pub(crate) fn ui(state: &mut WindowContext) -> bool {
     egui::Window::new("Render Stats")
         .default_width(200.)
         .default_height(100.)
-        .show(ctx, |ui| {
+    .show(&ctx, |ui| {
             use egui::TextStyle;
             egui::Grid::new("timing").num_columns(2).show(ui, |ui| {
                 ui.colored_label(egui::Color32::WHITE, "FPS");
@@ -91,7 +95,7 @@ pub(crate) fn ui(state: &mut WindowContext) -> bool {
                 });
         });
 
-    egui::Window::new("⚙ Render Settings").show(ctx, |ui| {
+    egui::Window::new("⚙ Render Settings").show(&ctx, |ui| {
         egui::Grid::new("render_settings")
             .num_columns(2)
             .striped(true)
@@ -163,6 +167,73 @@ pub(crate) fn ui(state: &mut WindowContext) -> bool {
             });
     });
 
+    egui::Window::new("🔫 Ray Casting")
+        .default_width(300.)
+        .default_height(200.)
+    .show(&ctx, |ui| {
+            egui::Grid::new("raycast_settings")
+                .num_columns(2)
+                .striped(true)
+                .show(ui, |ui| {
+                    ui.label("Ray Cast Mode");
+                    if ui.button(if state.controller.raycast_mode { "Disable" } else { "Enable" }).clicked() {
+                        state.controller.toggle_raycast_mode();
+                    }
+                    ui.end_row();
+                    
+                    ui.label("Hit Threshold");
+                    ui.add(egui::DragValue::new(&mut state.controller.raycast_threshold)
+                        .range(0.01..=5.0)
+                        .speed(0.01)
+                        .suffix(" units"));
+                    ui.end_row();
+                    
+                    ui.label("Max Distance");
+                    ui.add(egui::DragValue::new(&mut state.controller.raycast_max_distance)
+                        .range(10.0..=10000.0)
+                        .speed(10.0)
+                        .suffix(" units"));
+                    ui.end_row();
+                    
+                    ui.label("Markers");
+                    ui.label(format!("{} placed", state.controller.raycast_markers.len()));
+                    ui.end_row();
+                    
+                    if ui.button("Clear Markers").clicked() {
+                        state.controller.clear_raycast_markers();
+                    }
+                    ui.end_row();
+                    
+                    ui.label("Point Cloud Size");
+                    ui.label(format!("{} points", state.pc.num_points()));
+                    ui.end_row();
+                    
+                    if state.controller.raycast_mode {
+                        ui.colored_label(egui::Color32::GREEN, "Status");
+                        ui.colored_label(egui::Color32::GREEN, "Active - Click to cast rays");
+                    } else {
+                        ui.colored_label(egui::Color32::GRAY, "Status");
+                        ui.colored_label(egui::Color32::GRAY, "Inactive");
+                    }
+                    ui.end_row();
+                });
+            
+            // Show recent markers
+            if !state.controller.raycast_markers.is_empty() {
+                ui.separator();
+                ui.strong("Recent Markers:");
+                egui::ScrollArea::vertical()
+                    .max_height(100.0)
+                    .show(ui, |ui| {
+                        for (i, marker) in state.controller.raycast_markers.iter().rev().take(5).enumerate() {
+                            ui.label(format!("#{}: ({:.2}, {:.2}, {:.2})", 
+                                state.controller.raycast_markers.len() - i,
+                                marker.x, marker.y, marker.z));
+                        }
+                    });
+            }
+        });
+
     let mut new_camera: Option<SetCamera> = None;
     #[allow(unused_mut)]
     let mut toggle_tracking_shot = false;
@@ -170,7 +241,7 @@ pub(crate) fn ui(state: &mut WindowContext) -> bool {
         .default_width(200.)
         .resizable(true)
         .default_height(100.)
-        .show(ctx, |ui| {
+    .show(&ctx, |ui| {
             egui::Grid::new("scene info")
                 .num_columns(2)
                 .striped(false)
@@ -321,6 +392,189 @@ pub(crate) fn ui(state: &mut WindowContext) -> bool {
             }
         });
 
+    // Nearest Camera Image Window
+    if let Some(scene) = &state.scene {
+        if let Some(scene_path) = &state.scene_file_path {
+            egui::Window::new("📷 Nearest Camera View")
+                .default_width(300.)
+                .default_open(true)
+                .show(&ctx, |ui| {
+                    let viewer_pos = state.splatting_args.camera.position;
+                    if let Some(nearest_id) = scene.nearest_camera(viewer_pos, None) {
+                        if let Some(cam) = scene.camera(nearest_id) {
+                            ui.heading(format!("Camera #{}", nearest_id));
+                            ui.label(format!("Image: {}", cam.img_name));
+                            ui.label(format!("Distance: {:.2}m", 
+                                cgmath::MetricSpace::distance(
+                                    cgmath::Point3::from(cam.position),
+                                    viewer_pos
+                                )
+                            ));
+                            ui.separator();
+                            
+                            // Construct image path based on scene file location
+                            if let Some(parent) = scene_path.parent() {
+                                let images_folder = parent.join("images");
+                                // Add .jpg extension to the image name
+                                let img_filename = format!("{}.jpg", cam.img_name);
+                                let img_path = images_folder.join(&img_filename);
+                                
+                                // Use persistent ID for the texture stored in egui context data
+                                let texture_id = egui::Id::new("nearest_camera_texture");
+                                let current_camera_id = egui::Id::new("nearest_camera_id");
+                                let loading_id = egui::Id::new("nearest_camera_loading");
+                                
+                                // Check if we need to load a new texture
+                                let stored_id: Option<usize> = ui.ctx().data(|d| d.get_temp(current_camera_id));
+                                let need_reload = stored_id != Some(nearest_id);
+                                
+                                if need_reload {
+                                    if stored_id.is_some() {
+                                        ui.ctx().data_mut(|d| {
+                                            d.remove::<egui::TextureHandle>(texture_id);
+                                            d.remove_temp::<bool>(loading_id);
+                                        });
+                                    }
+
+                                    #[cfg(not(target_arch = "wasm32"))]
+                                    if img_path.exists() {
+                                        // Load the image only when camera changes
+                                        match image::open(&img_path) {
+                                            Ok(loaded_image) => {
+                                                let rgba = loaded_image.to_rgba8();
+                                                let size = [rgba.width() as usize, rgba.height() as usize];
+                                                let pixels = rgba.as_flat_samples();
+                                                let color_image = egui::ColorImage::from_rgba_unmultiplied(
+                                                    size,
+                                                    pixels.as_slice()
+                                                );
+                                                
+                                                // Create texture with unique name per camera
+                                                let texture = ui.ctx().load_texture(
+                                                    format!("cam_{}", nearest_id),
+                                                    color_image,
+                                                    Default::default(),
+                                                );
+                                                
+                                                // Store texture handle and camera ID in context data
+                                                ui.ctx().data_mut(|d| {
+                                                    d.insert_temp(texture_id, texture);
+                                                    d.insert_temp(current_camera_id, nearest_id);
+                                                });
+                                            }
+                                            Err(e) => {
+                                                ui.colored_label(
+                                                    egui::Color32::RED,
+                                                    format!("Failed to load: {}", e)
+                                                );
+                                            }
+                                        }
+                                    }
+
+                                    #[cfg(target_arch = "wasm32")]
+                                    {
+                                        let is_loading: bool = ui.ctx().data(|d| d.get_temp(loading_id)).unwrap_or(false);
+                                        if !is_loading {
+                                            ui.ctx().data_mut(|d| d.insert_temp(loading_id, true));
+                                            
+                                            let ctx = ui.ctx().clone();
+                                            let url = img_path.to_string_lossy().replace("\\", "/");
+                                            let texture_id = texture_id;
+                                            let current_camera_id = current_camera_id;
+                                            let loading_id = loading_id;
+                                            
+                                            wasm_bindgen_futures::spawn_local(async move {
+                                                let result = async {
+                                                    use wasm_bindgen::JsCast;
+                                                    use wasm_bindgen_futures::JsFuture;
+                                                    
+                                                    let window = web_sys::window().ok_or("no window")?;
+                                                    let resp_value = JsFuture::from(window.fetch_with_str(&url)).await.map_err(|_| "fetch failed")?;
+                                                    let resp: web_sys::Response = resp_value.dyn_into().map_err(|_| "cast failed")?;
+                                                    
+                                                    if !resp.ok() {
+                                                        return Err("status not ok");
+                                                    }
+                                                    
+                                                    let blob = JsFuture::from(resp.blob().map_err(|_| "blob failed")?).await.map_err(|_| "blob await failed")?;
+                                                    let blob: web_sys::Blob = blob.dyn_into().map_err(|_| "blob cast failed")?;
+                                                    let array_buffer = JsFuture::from(blob.array_buffer()).await.map_err(|_| "array buffer failed")?;
+                                                    let uint8_array = js_sys::Uint8Array::new(&array_buffer);
+                                                    let bytes = uint8_array.to_vec();
+                                                    
+                                                    let loaded_image = image::load_from_memory(&bytes).map_err(|_| "decode failed")?;
+                                                    let rgba = loaded_image.to_rgba8();
+                                                    let size = [rgba.width() as usize, rgba.height() as usize];
+                                                    let pixels = rgba.as_flat_samples();
+                                                    let color_image = egui::ColorImage::from_rgba_unmultiplied(
+                                                        size,
+                                                        pixels.as_slice()
+                                                    );
+                                                    Ok(color_image)
+                                                }.await;
+
+                                                if let Ok(color_image) = result {
+                                                    let texture = ctx.load_texture(
+                                                        format!("cam_{}", nearest_id),
+                                                        color_image,
+                                                        Default::default(),
+                                                    );
+                                                    ctx.data_mut(|d| {
+                                                        d.insert_temp(texture_id, texture);
+                                                        d.insert_temp(current_camera_id, nearest_id);
+                                                        d.remove_temp::<bool>(loading_id);
+                                                    });
+                                                    ctx.request_repaint();
+                                                } else {
+                                                    ctx.data_mut(|d| {
+                                                        d.remove_temp::<bool>(loading_id);
+                                                        // Mark as loaded but failed (maybe store a failure state)
+                                                        d.insert_temp(current_camera_id, nearest_id); 
+                                                    });
+                                                }
+                                            });
+                                        }
+                                    }
+                                }
+                                
+                                // Display the texture if available
+                                let texture_opt: Option<egui::TextureHandle> = ui.ctx().data(|d| d.get_temp(texture_id));
+                                if let Some(texture) = texture_opt {
+                                    let available_width = ui.available_width();
+                                    let display_width = available_width.min(400.0);
+                                    ui.add(egui::Image::new(&texture).max_width(display_width));
+                                } else {
+                                    #[cfg(target_arch = "wasm32")]
+                                    {
+                                        let is_loading: bool = ui.ctx().data(|d| d.get_temp(loading_id)).unwrap_or(false);
+                                        if is_loading {
+                                            ui.spinner();
+                                            ui.label("Loading image...");
+                                        } else {
+                                            ui.label("Image not available");
+                                        }
+                                    }
+                                    #[cfg(not(target_arch = "wasm32"))]
+                                    if img_path.exists() {
+                                        ui.label("⏳ Loading image...");
+                                    } else {
+                                        ui.colored_label(
+                                            egui::Color32::RED,
+                                            "❌ Image file not found"
+                                        );
+                                    }
+                                }
+                            } else {
+                                ui.label("Could not determine images folder path");
+                            }
+                        }
+                    } else {
+                        ui.label("No cameras in scene");
+                    }
+                });
+        }
+    }
+
     #[cfg(target_arch = "wasm32")]
     egui::Window::new("🎮")
         .default_width(200.)
@@ -329,7 +583,7 @@ pub(crate) fn ui(state: &mut WindowContext) -> bool {
         .default_open(false)
         .movable(false)
         .anchor(Align2::LEFT_BOTTOM, Vec2::new(10., -10.))
-        .show(ctx, |ui| {
+    .show(&ctx, |ui| {
             egui::Grid::new("controls")
                 .num_columns(2)
                 .striped(true)
@@ -398,6 +652,65 @@ pub(crate) fn ui(state: &mut WindowContext) -> bool {
                 });
         });
 
+    // Minimal Devices UI: simple list with Add / Remove / Save / Load
+    let mut devices_add = false;
+    let mut devices_remove_idx: Option<usize> = None;
+    let mut devices_save = false;
+    let mut devices_load = false;
+
+    egui::Window::new("Devices")
+        .default_width(300.)
+        .default_height(200.)
+    .show(&ctx, |ui| {
+            ui.horizontal(|ui| {
+                if ui.button("Add").clicked() {
+                    devices_add = true;
+                }
+                if ui.button("Save").clicked() {
+                    devices_save = true;
+                }
+                if ui.button("Load").clicked() {
+                    devices_load = true;
+                }
+            });
+
+            ui.separator();
+            egui::ScrollArea::vertical().max_height(150.).show(ui, |ui| {
+                for (i, dev) in state.devices.iter_mut().enumerate() {
+                    ui.horizontal(|ui| {
+                        ui.label(format!("#{}", i + 1));
+                        // editable id (single line) with max width
+                        ui.add(egui::TextEdit::singleline(&mut dev.id).desired_width(140.0));
+                        // editable description (single line for compactness) with larger width but clamped
+                        ui.add(egui::TextEdit::singleline(&mut dev.description).desired_width(240.0));
+                        if ui.button("Remove").clicked() {
+                            devices_remove_idx = Some(i);
+                        }
+                    });
+                }
+            });
+        });
+
+    // apply deferred actions
+    if let Some(idx) = devices_remove_idx {
+        if idx < state.devices.len() {
+            state.devices.remove(idx);
+        }
+    }
+    if devices_add {
+        let id = format!("device_{}", state.devices.len() + 1);
+        state.devices.push(crate::Device { id, description: String::new() });
+    }
+    if devices_save {
+        if let Err(e) = state.save_devices::<&str>(None) {
+            log::error!("failed to save devices: {}", e);
+        }
+    }
+    if devices_load {
+        if let Err(e) = state.load_devices::<&str>(None) {
+            log::error!("failed to load devices: {}", e);
+        }
+    }
     let requested_repaint = ctx.has_requested_repaint();
 
     if let Some(c) = new_camera {

@@ -5,6 +5,8 @@ use std::{
 };
 
 use image::Pixel;
+use serde::{Deserialize, Serialize};
+use std::fs;
 #[cfg(target_arch = "wasm32")]
 use web_time::{Duration, Instant};
 use renderer::Display;
@@ -33,11 +35,11 @@ use winit::{
 mod animation;
 mod ui;
 pub use animation::{Animation, Sampler, TrackingShot, Transition};
-mod camera;
+pub mod camera;
 pub use camera::{Camera, PerspectiveCamera, PerspectiveProjection};
-mod controller;
+pub mod controller;
 pub use controller::CameraController;
-mod pointcloud;
+pub mod pointcloud;
 pub use pointcloud::PointCloud;
 
 pub mod io;
@@ -51,9 +53,21 @@ use crate::utils::GPUStopwatch;
 pub use self::scene::{Scene, SceneCamera, Split};
 
 pub mod gpu_rs;
-mod ui_renderer;
+pub mod ui_renderer;
 mod uniform;
 mod utils;
+mod marker;
+mod marker_renderer;
+pub mod simple_pointcloud_renderer;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod camera_trajectory;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod trajectory_renderer;
+pub mod standard_ply;
+pub mod multi_frame_pointcloud;
+pub mod multiframe_pointcloud_renderer;
+
+use marker_renderer::MarkerRenderer;
 
 pub struct RenderConfig {
     pub no_vsync: bool,
@@ -84,7 +98,7 @@ impl WGPUContext {
         log::info!("using {}", adapter.get_info().name);
 
         #[cfg(target_arch = "wasm32")]
-        let required_features = wgpu::Features::default();
+        let required_features = wgpu::Features::FLOAT32_FILTERABLE;
         #[cfg(not(target_arch = "wasm32"))]
         let required_features = wgpu::Features::TIMESTAMP_QUERY
             | wgpu::Features::TEXTURE_FORMAT_16BIT_NORM
@@ -145,6 +159,12 @@ pub struct WindowContext {
     ui_renderer: ui_renderer::EguiWGPU,
     fps: f32,
     ui_visible: bool,
+    
+    // Mouse position tracking for raycast
+    last_mouse_pos: (f32, f32),
+    
+    // Marker rendering
+    marker_renderer: MarkerRenderer,
 
     #[cfg(not(target_arch = "wasm32"))]
     history: RingBuffer<(Duration, Duration, Duration)>,
@@ -153,9 +173,42 @@ pub struct WindowContext {
     splatting_args: SplattingArgs,
 
     saved_cameras: Vec<SceneCamera>,
+    // Devices added by user via UI
+    devices: Vec<Device>,
+    devices_file: Option<PathBuf>,
     #[cfg(feature = "video")]
     cameras_save_path: String,
     stopwatch: Option<GPUStopwatch>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Device {
+    pub id: String,
+    pub description: String,
+}
+
+impl WindowContext {
+    /// Save devices to JSON file. If `path` is None, uses `self.devices_file` or "devices.json".
+    fn save_devices<P: AsRef<Path>>(&mut self, path: Option<P>) -> anyhow::Result<()> {
+        let p = if let Some(p) = path { p.as_ref().to_path_buf() } else { self.devices_file.clone().unwrap_or_else(|| PathBuf::from("devices.json")) };
+        let txt = serde_json::to_string_pretty(&self.devices)?;
+        fs::write(&p, txt)?;
+        self.devices_file = Some(p);
+        Ok(())
+    }
+
+    /// Load devices from JSON file. If `path` is None, uses `self.devices_file` or "devices.json".
+    fn load_devices<P: AsRef<Path>>(&mut self, path: Option<P>) -> anyhow::Result<()> {
+        let p = if let Some(p) = path { p.as_ref().to_path_buf() } else { self.devices_file.clone().unwrap_or_else(|| PathBuf::from("devices.json")) };
+        if !p.exists() {
+            return Err(anyhow::anyhow!("devices file not found: {:?}", p));
+        }
+        let text = fs::read_to_string(&p)?;
+        let list: Vec<Device> = serde_json::from_str(&text)?;
+        self.devices = list;
+        self.devices_file = Some(p);
+        Ok(())
+    }
 }
 
 impl WindowContext {
@@ -255,6 +308,9 @@ impl WindowContext {
             None
         };
 
+        // Initialize marker renderer
+        let marker_renderer = MarkerRenderer::new(device, &config);
+
         Ok(Self {
             wgpu_context,
             scale_factor: window.scale_factor() as f32,
@@ -287,6 +343,8 @@ impl WindowContext {
             ui_visible: true,
             display,
             saved_cameras: Vec::new(),
+            devices: Vec::new(),
+            devices_file: None,
             #[cfg(feature = "video")]
             cameras_save_path: "cameras_saved.json".to_string(),
             animation: None,
@@ -294,6 +352,8 @@ impl WindowContext {
             current_view: None,
             pointcloud_file_path: None,
             scene_file_path: None,
+            last_mouse_pos: (0.0, 0.0),
+            marker_renderer,
 
             stopwatch,
         })
@@ -434,6 +494,13 @@ impl WindowContext {
                 self.splatting_args,
                 (&mut self.stopwatch).into(),
             );
+            
+            // Update marker renderer with current raycast markers
+            self.marker_renderer.update_markers(
+                &self.wgpu_context.device,
+                &self.wgpu_context.queue,
+                &self.controller.raycast_markers,
+            );
         }
 
         let ui_state = shapes.map(|shapes| {
@@ -479,6 +546,34 @@ impl WindowContext {
             self.renderer.camera(),
             &self.renderer.render_settings(),
         );
+        
+        // Render markers on top of the scene
+        if !self.controller.raycast_markers.is_empty() {
+            let view_proj_matrix = self.splatting_args.camera.proj_matrix() * self.splatting_args.camera.view_matrix();
+            // For now, render markers without depth testing by creating a simple render pass
+            {
+                let mut render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                    label: Some("Marker Render Pass"),
+                    color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                        view: &view_rgb,
+                        resolve_target: None,
+                        ops: wgpu::Operations {
+                            load: wgpu::LoadOp::Load, // Don't clear, render on top
+                            store: wgpu::StoreOp::Store,
+                        },
+                    })],
+                    depth_stencil_attachment: None, // Skip depth testing for now
+                    timestamp_writes: None,
+                    occlusion_query_set: None,
+                });
+
+                // Simple marker rendering without depth
+                if let Some(marker_count) = self.marker_renderer.render_simple(&mut render_pass, &view_proj_matrix, &self.wgpu_context.queue) {
+                    log::info!("Rendered {} markers", marker_count);
+                }
+            }
+        }
+        
         self.stopwatch.as_mut().map(|s| s.end(&mut encoder));
 
         if let Some(state) = &ui_state {
@@ -663,6 +758,9 @@ pub async fn open_window<R: Read + Seek + Send + Sync + 'static>(
     pointcloud_file_path: Option<PathBuf>,
     scene_file_path: Option<PathBuf>,
 ) {
+    log::info!("open_window entered");
+    // return; // Uncomment to test early return
+
     #[cfg(not(target_arch = "wasm32"))]
     env_logger::init();
     let event_loop = EventLoop::new().unwrap();
@@ -731,7 +829,15 @@ pub async fn open_window<R: Read + Seek + Send + Sync + 'static>(
         })
         .unwrap_or(Duration::from_millis(17));
 
-    let mut state = WindowContext::new(window, file, &config).await.unwrap();
+    log::info!("Calling WindowContext::new");
+    let mut state = match WindowContext::new(window, file, &config).await {
+        Ok(s) => s,
+        Err(e) => {
+            log::error!("WindowContext::new failed: {:?}", e);
+            panic!("WindowContext::new failed: {:?}", e);
+        }
+    };
+    log::info!("WindowContext::new success");
     state.pointcloud_file_path = pointcloud_file_path;
 
     if let Some(scene) = scene {
@@ -842,9 +948,28 @@ pub async fn open_window<R: Read + Seek + Send + Sync + 'static>(
                     state.controller.process_scroll(p.y as f32 / 100.)
                 }
             },
+            WindowEvent::CursorMoved { position, .. } => {
+                state.last_mouse_pos = (position.x as f32, position.y as f32);
+            },
             WindowEvent::MouseInput { state:button_state, button, .. }=>{
                 match button {
-                    winit::event::MouseButton::Left =>                         state.controller.left_mouse_pressed = *button_state == ElementState::Pressed,
+                    winit::event::MouseButton::Left => {
+                        let was_pressed = state.controller.left_mouse_pressed;
+                        state.controller.left_mouse_pressed = *button_state == ElementState::Pressed;
+                        
+                        // Handle raycast on mouse release (to avoid conflicts with camera controls)
+                        if was_pressed && !state.controller.left_mouse_pressed && state.controller.raycast_mode {
+                            // Use tracked mouse position
+                            let window_size = state.window.inner_size();
+                            println!("🎯 Raycast triggered at mouse position: ({:.2}, {:.2})", state.last_mouse_pos.0, state.last_mouse_pos.1);
+                            state.controller.process_raycast(
+                                state.last_mouse_pos,
+                                (window_size.width as f32, window_size.height as f32),
+                                &state.splatting_args.camera,
+                                state.pc.point_positions()
+                            );
+                        }
+                    },
                     winit::event::MouseButton::Right => state.controller.right_mouse_pressed = *button_state == ElementState::Pressed,
                     _=>{}
                 }
@@ -913,28 +1038,55 @@ pub async fn open_window<R: Read + Seek + Send + Sync + 'static>(
 
 #[cfg(target_arch = "wasm32")]
 #[wasm_bindgen]
+pub fn init_logging() {
+    std::panic::set_hook(Box::new(console_error_panic_hook::hook));
+    let _ = console_log::init();
+    log::info!("Logging and panic hook initialized");
+}
+
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen]
+pub async fn run_test() {
+    web_sys::console::log_1(&wasm_bindgen::JsValue::from_str("RUST: run_test entered"));
+}
+
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen]
 pub async fn run_wasm(
     pc: Vec<u8>,
-    scene: Option<Vec<u8>>,
+    scene: Vec<u8>,
     pc_file: Option<String>,
     scene_file: Option<String>,
 ) {
     use std::{io::Cursor, str::FromStr};
+    use wasm_bindgen::JsValue;
+
+    web_sys::console::log_1(&JsValue::from_str("RUST: run_wasm entered (WITH ARGS)"));
+    web_sys::console::log_1(&JsValue::from_str(&format!("PC size: {}", pc.len())));
 
     std::panic::set_hook(Box::new(console_error_panic_hook::hook));
-    console_log::init().expect("could not initialize logger");
+    
     let pc_reader = Cursor::new(pc);
-    let scene_reader = scene.map(|d: Vec<u8>| Cursor::new(d));
+    let scene_reader = if scene.is_empty() {
+        None
+    } else {
+        Some(Cursor::new(scene))
+    };
 
-    wasm_bindgen_futures::spawn_local(open_window(
-        pc_reader,
-        scene_reader,
-        RenderConfig {
-            no_vsync: false,
-            skybox: None,
-            hdr: false,
-        },
-        pc_file.and_then(|s| PathBuf::from_str(s.as_str()).ok()),
-        scene_file.and_then(|s| PathBuf::from_str(s.as_str()).ok()),
-    ));
+    log::info!("spawning open_window");
+    wasm_bindgen_futures::spawn_local(async move {
+        log::info!("open_window async block started");
+        open_window(
+            pc_reader,
+            scene_reader,
+            RenderConfig {
+                no_vsync: false,
+                skybox: None,
+                hdr: false,
+            },
+            pc_file.and_then(|s| PathBuf::from_str(s.as_str()).ok()),
+            scene_file.and_then(|s| PathBuf::from_str(s.as_str()).ok()),
+        ).await;
+        log::info!("open_window finished");
+    });
 }

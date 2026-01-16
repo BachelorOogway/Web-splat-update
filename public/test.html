@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebGPU Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #333; 
+            color: white; 
+        }
+        .status { 
+            padding: 10px; 
+            margin: 10px 0; 
+            border-radius: 5px; 
+        }
+        .success { background: #4CAF50; }
+        .error { background: #f44336; }
+        .info { background: #2196F3; }
+    </style>
+</head>
+<body>
+    <h1>WebGPU & File Access Test</h1>
+    <div id="webgpu-status">Checking WebGPU support...</div>
+    <div id="file-status">Checking file access...</div>
+    <div id="wasm-status">Checking WASM loading...</div>
+    
+    <script type="module">
+        // Test WebGPU
+        async function testWebGPU() {
+            const statusDiv = document.getElementById('webgpu-status');
+            try {
+                if (!navigator.gpu) {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ WebGPU not available in this browser';
+                    return false;
+                }
+                
+                const adapter = await navigator.gpu.requestAdapter();
+                if (!adapter) {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ WebGPU adapter not available';
+                    return false;
+                }
+                
+                const device = await adapter.requestDevice();
+                statusDiv.className = 'status success';
+                statusDiv.textContent = '✅ WebGPU is supported and working';
+                return true;
+            } catch (e) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ WebGPU error: ${e.message}`;
+                return false;
+            }
+        }
+        
+        // Test file access
+        async function testFileAccess() {
+            const statusDiv = document.getElementById('file-status');
+            try {
+                const response = await fetch('./point_cloud.ply', { method: 'HEAD' });
+                if (response.ok) {
+                    const size = response.headers.get('content-length');
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = `✅ PLY file accessible (${Math.round(size/1024/1024*10)/10} MB)`;
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = `❌ PLY file not accessible: ${response.status}`;
+                }
+            } catch (e) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ File access error: ${e.message}`;
+            }
+        }
+        
+        // Test WASM loading
+        async function testWASM() {
+            const statusDiv = document.getElementById('wasm-status');
+            try {
+                const init = await import('./web_splats.js');
+                await init.default();
+                statusDiv.className = 'status success';
+                statusDiv.textContent = '✅ WASM module loaded successfully';
+            } catch (e) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ WASM loading error: ${e.message}`;
+            }
+        }
+        
+        // Run tests
+        testWebGPU();
+        testFileAccess();
+        testWASM();
+    </script>
+</body>
+</html>

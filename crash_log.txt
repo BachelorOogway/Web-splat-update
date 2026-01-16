@@ -1,0 +1,1233 @@
+Found 4488 extrinsics files
+Processing extrinsics 1/4488
+Processing extrinsics 101/4488
+Processing extrinsics 201/4488
+Processing extrinsics 301/4488
+Processing extrinsics 401/4488
+Processing extrinsics 501/4488
+Processing extrinsics 601/4488
+Processing extrinsics 701/4488
+Processing extrinsics 801/4488
+Processing extrinsics 901/4488
+Processing extrinsics 1001/4488
+Processing extrinsics 1101/4488
+Processing extrinsics 1201/4488
+Processing extrinsics 1301/4488
+Processing extrinsics 1401/4488
+Processing extrinsics 1501/4488
+Processing extrinsics 1601/4488
+Processing extrinsics 1701/4488
+Processing extrinsics 1801/4488
+Processing extrinsics 1901/4488
+Processing extrinsics 2001/4488
+Processing extrinsics 2101/4488
+Processing extrinsics 2201/4488
+Processing extrinsics 2301/4488
+Processing extrinsics 2401/4488
+Processing extrinsics 2501/4488
+Processing extrinsics 2601/4488
+Processing extrinsics 2701/4488
+Processing extrinsics 2801/4488
+Processing extrinsics 2901/4488
+Processing extrinsics 3001/4488
+Processing extrinsics 3101/4488
+Processing extrinsics 3201/4488
+Processing extrinsics 3301/4488
+Processing extrinsics 3401/4488
+Processing extrinsics 3501/4488
+Processing extrinsics 3601/4488
+Processing extrinsics 3701/4488
+Processing extrinsics 3801/4488
+Processing extrinsics 3901/4488
+Processing extrinsics 4001/4488
+Processing extrinsics 4101/4488
+Processing extrinsics 4201/4488
+Processing extrinsics 4301/4488
+Processing extrinsics 4401/4488
+Loaded 4488 camera frames with total duration 448.70s
+Found 4499 image files
+Skipping frame 0 - no matching extrinsics file
+Skipping frame 1 - no matching extrinsics file
+Skipping frame 2 - no matching extrinsics file
+Skipping frame 3 - no matching extrinsics file
+Skipping frame 4 - no matching extrinsics file
+Skipping frame 5 - no matching extrinsics file
+Skipping frame 6 - no matching extrinsics file
+Skipping frame 7 - no matching extrinsics file
+Skipping frame 8 - no matching extrinsics file
+Skipping frame 9 - no matching extrinsics file
+Skipping frame 10 - no matching extrinsics file
+Loaded 4488 valid frames (with both image and extrinsics) with total duration 448.70s
+Starting to preload all point cloud frames...
+Found 4487 point cloud files to preload
+Preloading up to 1000 frames (debug limit)
+Preloading frame 1/1000
+Loaded frame 0 with 15475 points
+Loaded frame 1 with 15612 points
+Loaded frame 2 with 15622 points
+Loaded frame 3 with 15611 points
+Loaded frame 4 with 15689 points
+Loaded frame 5 with 15602 points
+Loaded frame 6 with 15639 points
+Loaded frame 7 with 15716 points
+Loaded frame 8 with 15563 points
+Loaded frame 9 with 15616 points
+Loaded frame 10 with 15692 points
+Loaded frame 11 with 15651 points
+Loaded frame 12 with 15638 points
+Loaded frame 13 with 15601 points
+Loaded frame 14 with 15527 points
+Loaded frame 15 with 15438 points
+Loaded frame 16 with 15562 points
+Loaded frame 17 with 15365 points
+Loaded frame 18 with 15421 points
+Loaded frame 19 with 15375 points
+Loaded frame 20 with 15330 points
+Loaded frame 21 with 15224 points
+Loaded frame 22 with 15349 points
+Loaded frame 23 with 15161 points
+Loaded frame 24 with 15114 points
+Loaded frame 25 with 15216 points
+Loaded frame 26 with 15085 points
+Loaded frame 27 with 15146 points
+Loaded frame 28 with 15100 points
+Loaded frame 29 with 14853 points
+Loaded frame 30 with 15046 points
+Loaded frame 31 with 15079 points
+Loaded frame 32 with 14860 points
+Loaded frame 33 with 14926 points
+Loaded frame 34 with 14986 points
+Loaded frame 35 with 14835 points
+Loaded frame 36 with 14794 points
+Loaded frame 37 with 14831 points
+Loaded frame 38 with 14748 points
+Loaded frame 39 with 14682 points
+Loaded frame 40 with 14685 points
+Loaded frame 41 with 14692 points
+Loaded frame 42 with 14829 points
+Loaded frame 43 with 14927 points
+Loaded frame 44 with 14735 points
+Loaded frame 45 with 14761 points
+Loaded frame 46 with 14745 points
+Loaded frame 47 with 14695 points
+Loaded frame 48 with 14699 points
+Loaded frame 49 with 14712 points
+Loaded frame 50 with 14691 points
+Loaded frame 51 with 14934 points
+Loaded frame 52 with 15073 points
+Loaded frame 53 with 15033 points
+Loaded frame 54 with 14970 points
+Loaded frame 55 with 15171 points
+Loaded frame 56 with 15238 points
+Loaded frame 57 with 15342 points
+Loaded frame 58 with 15443 points
+Loaded frame 59 with 15452 points
+Loaded frame 60 with 15459 points
+Loaded frame 61 with 15502 points
+Loaded frame 62 with 15414 points
+Loaded frame 63 with 15431 points
+Loaded frame 64 with 15363 points
+Loaded frame 65 with 15518 points
+Loaded frame 66 with 15503 points
+Loaded frame 67 with 15649 points
+Loaded frame 68 with 15564 points
+Loaded frame 69 with 15555 points
+Loaded frame 70 with 15610 points
+Loaded frame 71 with 15611 points
+Loaded frame 72 with 15569 points
+Loaded frame 73 with 15563 points
+Loaded frame 74 with 15676 points
+Loaded frame 75 with 15707 points
+Loaded frame 76 with 15796 points
+Loaded frame 77 with 15632 points
+Loaded frame 78 with 15563 points
+Loaded frame 79 with 15605 points
+Loaded frame 80 with 15402 points
+Loaded frame 81 with 15221 points
+Loaded frame 82 with 15240 points
+Loaded frame 83 with 15134 points
+Loaded frame 84 with 15095 points
+Loaded frame 85 with 15224 points
+Loaded frame 86 with 15225 points
+Loaded frame 87 with 15067 points
+Loaded frame 88 with 15103 points
+Loaded frame 89 with 15163 points
+Loaded frame 90 with 15094 points
+Loaded frame 91 with 14976 points
+Loaded frame 92 with 15004 points
+Loaded frame 93 with 14966 points
+Loaded frame 94 with 14812 points
+Loaded frame 95 with 14923 points
+Loaded frame 96 with 14759 points
+Loaded frame 97 with 14658 points
+Loaded frame 98 with 14689 points
+Loaded frame 99 with 14643 points
+Preloading frame 101/1000
+Loaded frame 100 with 14686 points
+Loaded frame 101 with 14558 points
+Loaded frame 102 with 14598 points
+Loaded frame 103 with 14711 points
+Loaded frame 104 with 14535 points
+Loaded frame 105 with 14447 points
+Loaded frame 106 with 14601 points
+Loaded frame 107 with 14639 points
+Loaded frame 108 with 14407 points
+Loaded frame 109 with 14389 points
+Loaded frame 110 with 14510 points
+Loaded frame 111 with 14379 points
+Loaded frame 112 with 14317 points
+Loaded frame 113 with 14375 points
+Loaded frame 114 with 14438 points
+Loaded frame 115 with 14310 points
+Loaded frame 116 with 14386 points
+Loaded frame 117 with 14442 points
+Loaded frame 118 with 14371 points
+Loaded frame 119 with 14165 points
+Loaded frame 120 with 14366 points
+Loaded frame 121 with 14347 points
+Loaded frame 122 with 14232 points
+Loaded frame 123 with 14277 points
+Loaded frame 124 with 14369 points
+Loaded frame 125 with 14339 points
+Loaded frame 126 with 13998 points
+Loaded frame 127 with 13985 points
+Loaded frame 128 with 14142 points
+Loaded frame 129 with 13867 points
+Loaded frame 130 with 13843 points
+Loaded frame 131 with 14100 points
+Loaded frame 132 with 14180 points
+Loaded frame 133 with 14115 points
+Loaded frame 134 with 14237 points
+Loaded frame 135 with 14336 points
+Loaded frame 136 with 14283 points
+Loaded frame 137 with 14470 points
+Loaded frame 138 with 14446 points
+Loaded frame 139 with 14368 points
+Loaded frame 140 with 14557 points
+Loaded frame 141 with 14474 points
+Loaded frame 142 with 14336 points
+Loaded frame 143 with 14316 points
+Loaded frame 144 with 14402 points
+Loaded frame 145 with 14280 points
+Loaded frame 146 with 14040 points
+Loaded frame 147 with 14017 points
+Loaded frame 148 with 14115 points
+Loaded frame 149 with 14297 points
+Loaded frame 150 with 14035 points
+Loaded frame 151 with 14078 points
+Loaded frame 152 with 14155 points
+Loaded frame 153 with 14160 points
+Loaded frame 154 with 14306 points
+Loaded frame 155 with 14366 points
+Loaded frame 156 with 14284 points
+Loaded frame 157 with 14384 points
+Loaded frame 158 with 14433 points
+Loaded frame 159 with 14392 points
+Loaded frame 160 with 14315 points
+Loaded frame 161 with 14487 points
+Loaded frame 162 with 14336 points
+Loaded frame 163 with 14322 points
+Loaded frame 164 with 14297 points
+Loaded frame 165 with 14295 points
+Loaded frame 166 with 14183 points
+Loaded frame 167 with 14254 points
+Loaded frame 168 with 14359 points
+Loaded frame 169 with 14367 points
+Loaded frame 170 with 14350 points
+Loaded frame 171 with 14200 points
+Loaded frame 172 with 14360 points
+Loaded frame 173 with 14374 points
+Loaded frame 174 with 14215 points
+Loaded frame 175 with 14340 points
+Loaded frame 176 with 14468 points
+Loaded frame 177 with 14351 points
+Loaded frame 178 with 14353 points
+Loaded frame 179 with 14312 points
+Loaded frame 180 with 14254 points
+Loaded frame 181 with 14220 points
+Loaded frame 182 with 14350 points
+Loaded frame 183 with 14089 points
+Loaded frame 184 with 13952 points
+Loaded frame 185 with 14027 points
+Loaded frame 186 with 13994 points
+Loaded frame 187 with 14003 points
+Loaded frame 188 with 14106 points
+Loaded frame 189 with 14159 points
+Loaded frame 190 with 14210 points
+Loaded frame 191 with 14389 points
+Loaded frame 192 with 14429 points
+Loaded frame 193 with 14364 points
+Loaded frame 194 with 14489 points
+Loaded frame 195 with 14457 points
+Loaded frame 196 with 14389 points
+Loaded frame 197 with 14471 points
+Loaded frame 198 with 14328 points
+Loaded frame 199 with 14228 points
+Preloading frame 201/1000
+Loaded frame 200 with 14379 points
+Loaded frame 201 with 14260 points
+Loaded frame 202 with 14150 points
+Loaded frame 203 with 14306 points
+Loaded frame 204 with 14297 points
+Loaded frame 205 with 14155 points
+Loaded frame 206 with 14264 points
+Loaded frame 207 with 14282 points
+Loaded frame 208 with 14173 points
+Loaded frame 209 with 14334 points
+Loaded frame 210 with 14119 points
+Loaded frame 211 with 13951 points
+Loaded frame 212 with 14190 points
+Loaded frame 213 with 14092 points
+Loaded frame 214 with 13970 points
+Loaded frame 215 with 13933 points
+Loaded frame 216 with 14002 points
+Loaded frame 217 with 13992 points
+Loaded frame 218 with 14075 points
+Loaded frame 219 with 13908 points
+Loaded frame 220 with 13958 points
+Loaded frame 221 with 14246 points
+Loaded frame 222 with 14103 points
+Loaded frame 223 with 14141 points
+Loaded frame 224 with 14223 points
+Loaded frame 225 with 14107 points
+Loaded frame 226 with 14039 points
+Loaded frame 227 with 14112 points
+Loaded frame 228 with 13955 points
+Loaded frame 229 with 13797 points
+Loaded frame 230 with 13953 points
+Loaded frame 231 with 13831 points
+Loaded frame 232 with 13902 points
+Loaded frame 233 with 14033 points
+Loaded frame 234 with 13899 points
+Loaded frame 235 with 14026 points
+Loaded frame 236 with 14259 points
+Loaded frame 237 with 14282 points
+Loaded frame 238 with 14163 points
+Loaded frame 239 with 14173 points
+Loaded frame 240 with 14201 points
+Loaded frame 241 with 14139 points
+Loaded frame 242 with 14022 points
+Loaded frame 243 with 14141 points
+Loaded frame 244 with 14095 points
+Loaded frame 245 with 14202 points
+Loaded frame 246 with 14112 points
+Loaded frame 247 with 13919 points
+Loaded frame 248 with 14022 points
+Loaded frame 249 with 13939 points
+Loaded frame 250 with 13992 points
+Loaded frame 251 with 14080 points
+Loaded frame 252 with 14036 points
+Loaded frame 253 with 13972 points
+Loaded frame 254 with 13995 points
+Loaded frame 255 with 14182 points
+Loaded frame 256 with 14148 points
+Loaded frame 257 with 14188 points
+Loaded frame 258 with 14120 points
+Loaded frame 259 with 14371 points
+Loaded frame 260 with 14291 points
+Loaded frame 261 with 14298 points
+Loaded frame 262 with 14529 points
+Loaded frame 263 with 14447 points
+Loaded frame 264 with 14632 points
+Loaded frame 265 with 14490 points
+Loaded frame 266 with 14460 points
+Loaded frame 267 with 14484 points
+Loaded frame 268 with 14645 points
+Loaded frame 269 with 14456 points
+Loaded frame 270 with 14563 points
+Loaded frame 271 with 14611 points
+Loaded frame 272 with 14595 points
+Loaded frame 273 with 14599 points
+Loaded frame 274 with 14681 points
+Loaded frame 275 with 14669 points
+Loaded frame 276 with 14380 points
+Loaded frame 277 with 14363 points
+Loaded frame 278 with 14315 points
+Loaded frame 279 with 14290 points
+Loaded frame 280 with 14127 points
+Loaded frame 281 with 14230 points
+Loaded frame 282 with 14104 points
+Loaded frame 283 with 14157 points
+Loaded frame 284 with 14030 points
+Loaded frame 285 with 14105 points
+Loaded frame 286 with 14190 points
+Loaded frame 287 with 14294 points
+Loaded frame 288 with 14453 points
+Loaded frame 289 with 14447 points
+Loaded frame 290 with 14422 points
+Loaded frame 291 with 14582 points
+Loaded frame 292 with 14491 points
+Loaded frame 293 with 14541 points
+Loaded frame 294 with 14498 points
+Loaded frame 295 with 14317 points
+Loaded frame 296 with 14336 points
+Loaded frame 297 with 14388 points
+Loaded frame 298 with 14259 points
+Loaded frame 299 with 14412 points
+Preloading frame 301/1000
+Loaded frame 300 with 14509 points
+Loaded frame 301 with 14555 points
+Loaded frame 302 with 14701 points
+Loaded frame 303 with 14745 points
+Loaded frame 304 with 14883 points
+Loaded frame 305 with 14906 points
+Loaded frame 306 with 14998 points
+Loaded frame 307 with 14876 points
+Loaded frame 308 with 14938 points
+Loaded frame 309 with 15153 points
+Loaded frame 310 with 14973 points
+Loaded frame 311 with 14830 points
+Loaded frame 312 with 14944 points
+Loaded frame 313 with 15007 points
+Loaded frame 314 with 14944 points
+Loaded frame 315 with 14893 points
+Loaded frame 316 with 14749 points
+Loaded frame 317 with 14681 points
+Loaded frame 318 with 14663 points
+Loaded frame 319 with 14569 points
+Loaded frame 320 with 14454 points
+Loaded frame 321 with 14391 points
+Loaded frame 322 with 14490 points
+Loaded frame 323 with 14384 points
+Loaded frame 324 with 14512 points
+Loaded frame 325 with 14374 points
+Loaded frame 326 with 14368 points
+Loaded frame 327 with 14513 points
+Loaded frame 328 with 14306 points
+Loaded frame 329 with 14310 points
+Loaded frame 330 with 14205 points
+Loaded frame 331 with 13982 points
+Loaded frame 332 with 14087 points
+Loaded frame 333 with 14205 points
+Loaded frame 334 with 14109 points
+Loaded frame 335 with 14308 points
+Loaded frame 336 with 14435 points
+Loaded frame 337 with 14402 points
+Loaded frame 338 with 14409 points
+Loaded frame 339 with 14458 points
+Loaded frame 340 with 14380 points
+Loaded frame 341 with 14434 points
+Loaded frame 342 with 14534 points
+Loaded frame 343 with 14639 points
+Loaded frame 344 with 14659 points
+Loaded frame 345 with 14847 points
+Loaded frame 346 with 14756 points
+Loaded frame 347 with 14660 points
+Loaded frame 348 with 14715 points
+Loaded frame 349 with 14667 points
+Loaded frame 350 with 14641 points
+Loaded frame 351 with 14861 points
+Loaded frame 352 with 14691 points
+Loaded frame 353 with 14854 points
+Loaded frame 354 with 14834 points
+Loaded frame 355 with 14764 points
+Loaded frame 356 with 14804 points
+Loaded frame 357 with 14757 points
+Loaded frame 358 with 14657 points
+Loaded frame 359 with 14737 points
+Loaded frame 360 with 14849 points
+Loaded frame 361 with 14727 points
+Loaded frame 362 with 14735 points
+Loaded frame 363 with 14887 points
+Loaded frame 364 with 14837 points
+Loaded frame 365 with 14755 points
+Loaded frame 366 with 14720 points
+Loaded frame 367 with 14667 points
+Loaded frame 368 with 14696 points
+Loaded frame 369 with 14692 points
+Loaded frame 370 with 14703 points
+Loaded frame 371 with 14796 points
+Loaded frame 372 with 14662 points
+Loaded frame 373 with 14644 points
+Loaded frame 374 with 14802 points
+Loaded frame 375 with 14802 points
+Loaded frame 376 with 14672 points
+Loaded frame 377 with 14721 points
+Loaded frame 378 with 14855 points
+Loaded frame 379 with 14896 points
+Loaded frame 380 with 14896 points
+Loaded frame 381 with 14840 points
+Loaded frame 382 with 14790 points
+Loaded frame 383 with 14623 points
+Loaded frame 384 with 14740 points
+Loaded frame 385 with 14507 points
+Loaded frame 386 with 14494 points
+Loaded frame 387 with 14609 points
+Loaded frame 388 with 14666 points
+Loaded frame 389 with 14635 points
+Loaded frame 390 with 14676 points
+Loaded frame 391 with 14532 points
+Loaded frame 392 with 14508 points
+Loaded frame 393 with 14643 points
+Loaded frame 394 with 14506 points
+Loaded frame 395 with 14520 points
+Loaded frame 396 with 14535 points
+Loaded frame 397 with 14511 points
+Loaded frame 398 with 14555 points
+Loaded frame 399 with 14553 points
+Preloading frame 401/1000
+Loaded frame 400 with 14452 points
+Loaded frame 401 with 14500 points
+Loaded frame 402 with 14561 points
+Loaded frame 403 with 14484 points
+Loaded frame 404 with 14484 points
+Loaded frame 405 with 14371 points
+Loaded frame 406 with 14346 points
+Loaded frame 407 with 14387 points
+Loaded frame 408 with 14512 points
+Loaded frame 409 with 14451 points
+Loaded frame 410 with 14390 points
+Loaded frame 411 with 14516 points
+Loaded frame 412 with 14541 points
+Loaded frame 413 with 14377 points
+Loaded frame 414 with 14665 points
+Loaded frame 415 with 14506 points
+Loaded frame 416 with 14558 points
+Loaded frame 417 with 14668 points
+Loaded frame 418 with 14646 points
+Loaded frame 419 with 14579 points
+Loaded frame 420 with 14616 points
+Loaded frame 421 with 14679 points
+Loaded frame 422 with 14650 points
+Loaded frame 423 with 14863 points
+Loaded frame 424 with 14781 points
+Loaded frame 425 with 14883 points
+Loaded frame 426 with 14882 points
+Loaded frame 427 with 14826 points
+Loaded frame 428 with 14904 points
+Loaded frame 429 with 14919 points
+Loaded frame 430 with 14895 points
+Loaded frame 431 with 14831 points
+Loaded frame 432 with 15004 points
+Loaded frame 433 with 14889 points
+Loaded frame 434 with 14818 points
+Loaded frame 435 with 14832 points
+Loaded frame 436 with 14827 points
+Loaded frame 437 with 14776 points
+Loaded frame 438 with 14788 points
+Loaded frame 439 with 14697 points
+Loaded frame 440 with 14621 points
+Loaded frame 441 with 14576 points
+Loaded frame 442 with 14567 points
+Loaded frame 443 with 14537 points
+Loaded frame 444 with 14458 points
+Loaded frame 445 with 14469 points
+Loaded frame 446 with 14458 points
+Loaded frame 447 with 14312 points
+Loaded frame 448 with 14422 points
+Loaded frame 449 with 14358 points
+Loaded frame 450 with 14280 points
+Loaded frame 451 with 14259 points
+Loaded frame 452 with 14317 points
+Loaded frame 453 with 14277 points
+Loaded frame 454 with 14306 points
+Loaded frame 455 with 14285 points
+Loaded frame 456 with 14196 points
+Loaded frame 457 with 14253 points
+Loaded frame 458 with 14164 points
+Loaded frame 459 with 14144 points
+Loaded frame 460 with 14020 points
+Loaded frame 461 with 14215 points
+Loaded frame 462 with 14289 points
+Loaded frame 463 with 14204 points
+Loaded frame 464 with 14163 points
+Loaded frame 465 with 14209 points
+Loaded frame 466 with 14315 points
+Loaded frame 467 with 14133 points
+Loaded frame 468 with 14133 points
+Loaded frame 469 with 14214 points
+Loaded frame 470 with 14094 points
+Loaded frame 471 with 14281 points
+Loaded frame 472 with 14382 points
+Loaded frame 473 with 14425 points
+Loaded frame 474 with 14447 points
+Loaded frame 475 with 14677 points
+Loaded frame 476 with 14664 points
+Loaded frame 477 with 14715 points
+Loaded frame 478 with 14787 points
+Loaded frame 479 with 14641 points
+Loaded frame 480 with 14911 points
+Loaded frame 481 with 14899 points
+Loaded frame 482 with 14793 points
+Loaded frame 483 with 14708 points
+Loaded frame 484 with 14890 points
+Loaded frame 485 with 14785 points
+Loaded frame 486 with 14614 points
+Loaded frame 487 with 14777 points
+Loaded frame 488 with 14611 points
+Loaded frame 489 with 14746 points
+Loaded frame 490 with 14815 points
+Loaded frame 491 with 14655 points
+Loaded frame 492 with 14763 points
+Loaded frame 493 with 14794 points
+Loaded frame 494 with 14726 points
+Loaded frame 495 with 14688 points
+Loaded frame 496 with 14632 points
+Loaded frame 497 with 14537 points
+Loaded frame 498 with 14597 points
+Loaded frame 499 with 14702 points
+Preloading frame 501/1000
+Loaded frame 500 with 14528 points
+Loaded frame 501 with 14520 points
+Loaded frame 502 with 14691 points
+Loaded frame 503 with 14597 points
+Loaded frame 504 with 14647 points
+Loaded frame 505 with 14755 points
+Loaded frame 506 with 14735 points
+Loaded frame 507 with 14674 points
+Loaded frame 508 with 14887 points
+Loaded frame 509 with 14805 points
+Loaded frame 510 with 14908 points
+Loaded frame 511 with 14939 points
+Loaded frame 512 with 14959 points
+Loaded frame 513 with 14835 points
+Loaded frame 514 with 14893 points
+Loaded frame 515 with 14807 points
+Loaded frame 516 with 14808 points
+Loaded frame 517 with 14968 points
+Loaded frame 518 with 14744 points
+Loaded frame 519 with 14731 points
+Loaded frame 520 with 14884 points
+Loaded frame 521 with 14868 points
+Loaded frame 522 with 14732 points
+Loaded frame 523 with 14687 points
+Loaded frame 524 with 14713 points
+Loaded frame 525 with 14856 points
+Loaded frame 526 with 14755 points
+Loaded frame 527 with 14616 points
+Loaded frame 528 with 14843 points
+Loaded frame 529 with 14881 points
+Loaded frame 530 with 14735 points
+Loaded frame 531 with 14951 points
+Loaded frame 532 with 15006 points
+Loaded frame 533 with 14995 points
+Loaded frame 534 with 14982 points
+Loaded frame 535 with 15072 points
+Loaded frame 536 with 14964 points
+Loaded frame 537 with 14973 points
+Loaded frame 538 with 14980 points
+Loaded frame 539 with 14881 points
+Loaded frame 540 with 14831 points
+Loaded frame 541 with 14825 points
+Loaded frame 542 with 14677 points
+Loaded frame 543 with 14708 points
+Loaded frame 544 with 14918 points
+Loaded frame 545 with 14749 points
+Loaded frame 546 with 14751 points
+Loaded frame 547 with 14871 points
+Loaded frame 548 with 14814 points
+Loaded frame 549 with 14730 points
+Loaded frame 550 with 14818 points
+Loaded frame 551 with 14727 points
+Loaded frame 552 with 14660 points
+Loaded frame 553 with 14839 points
+Loaded frame 554 with 14826 points
+Loaded frame 555 with 14657 points
+Loaded frame 556 with 14794 points
+Loaded frame 557 with 14733 points
+Loaded frame 558 with 14701 points
+Loaded frame 559 with 14627 points
+Loaded frame 560 with 14678 points
+Loaded frame 561 with 14625 points
+Loaded frame 562 with 14598 points
+Loaded frame 563 with 14604 points
+Loaded frame 564 with 14666 points
+Loaded frame 565 with 14617 points
+Loaded frame 566 with 14540 points
+Loaded frame 567 with 14510 points
+Loaded frame 568 with 14508 points
+Loaded frame 569 with 14416 points
+Loaded frame 570 with 14465 points
+Loaded frame 571 with 14473 points
+Loaded frame 572 with 14423 points
+Loaded frame 573 with 14478 points
+Loaded frame 574 with 14520 points
+Loaded frame 575 with 14387 points
+Loaded frame 576 with 14467 points
+Loaded frame 577 with 14560 points
+Loaded frame 578 with 14428 points
+Loaded frame 579 with 14481 points
+Loaded frame 580 with 14397 points
+Loaded frame 581 with 14466 points
+Loaded frame 582 with 14409 points
+Loaded frame 583 with 14551 points
+Loaded frame 584 with 14403 points
+Loaded frame 585 with 14443 points
+Loaded frame 586 with 14582 points
+Loaded frame 587 with 14445 points
+Loaded frame 588 with 14394 points
+Loaded frame 589 with 14385 points
+Loaded frame 590 with 14473 points
+Loaded frame 591 with 14408 points
+Loaded frame 592 with 14578 points
+Loaded frame 593 with 14505 points
+Loaded frame 594 with 14476 points
+Loaded frame 595 with 14500 points
+Loaded frame 596 with 14473 points
+Loaded frame 597 with 14487 points
+Loaded frame 598 with 14424 points
+Loaded frame 599 with 14444 points
+Preloading frame 601/1000
+Loaded frame 600 with 14506 points
+Loaded frame 601 with 14566 points
+Loaded frame 602 with 14397 points
+Loaded frame 603 with 14456 points
+Loaded frame 604 with 14578 points
+Loaded frame 605 with 14300 points
+Loaded frame 606 with 14362 points
+Loaded frame 607 with 14450 points
+Loaded frame 608 with 14315 points
+Loaded frame 609 with 14214 points
+Loaded frame 610 with 14452 points
+Loaded frame 611 with 14301 points
+Loaded frame 612 with 14090 points
+Loaded frame 613 with 14303 points
+Loaded frame 614 with 14265 points
+Loaded frame 615 with 14164 points
+Loaded frame 616 with 14061 points
+Loaded frame 617 with 14155 points
+Loaded frame 618 with 14211 points
+Loaded frame 619 with 13957 points
+Loaded frame 620 with 13956 points
+Loaded frame 621 with 14179 points
+Loaded frame 622 with 14172 points
+Loaded frame 623 with 13873 points
+Loaded frame 624 with 13821 points
+Loaded frame 625 with 13954 points
+Loaded frame 626 with 13890 points
+Loaded frame 627 with 13962 points
+Loaded frame 628 with 14213 points
+Loaded frame 629 with 13907 points
+Loaded frame 630 with 14060 points
+Loaded frame 631 with 14169 points
+Loaded frame 632 with 14043 points
+Loaded frame 633 with 13928 points
+Loaded frame 634 with 14141 points
+Loaded frame 635 with 14049 points
+Loaded frame 636 with 13836 points
+Loaded frame 637 with 14141 points
+Loaded frame 638 with 13948 points
+Loaded frame 639 with 13761 points
+Loaded frame 640 with 13855 points
+Loaded frame 641 with 13888 points
+Loaded frame 642 with 13830 points
+Loaded frame 643 with 13698 points
+Loaded frame 644 with 13839 points
+Loaded frame 645 with 13741 points
+Loaded frame 646 with 13792 points
+Loaded frame 647 with 14046 points
+Loaded frame 648 with 13937 points
+Loaded frame 649 with 13858 points
+Loaded frame 650 with 13948 points
+Loaded frame 651 with 14008 points
+Loaded frame 652 with 14014 points
+Loaded frame 653 with 13796 points
+Loaded frame 654 with 13808 points
+Loaded frame 655 with 13746 points
+Loaded frame 656 with 13886 points
+Loaded frame 657 with 13676 points
+Loaded frame 658 with 13780 points
+Loaded frame 659 with 13594 points
+Loaded frame 660 with 13545 points
+Loaded frame 661 with 13396 points
+Loaded frame 662 with 13492 points
+Loaded frame 663 with 13432 points
+Loaded frame 664 with 13421 points
+Loaded frame 665 with 13393 points
+Loaded frame 666 with 13355 points
+Loaded frame 667 with 13423 points
+Loaded frame 668 with 13360 points
+Loaded frame 669 with 13477 points
+Loaded frame 670 with 13542 points
+Loaded frame 671 with 13660 points
+Loaded frame 672 with 13464 points
+Loaded frame 673 with 13524 points
+Loaded frame 674 with 13716 points
+Loaded frame 675 with 13566 points
+Loaded frame 676 with 13424 points
+Loaded frame 677 with 13344 points
+Loaded frame 678 with 13332 points
+Loaded frame 679 with 13277 points
+Loaded frame 680 with 13417 points
+Loaded frame 681 with 13201 points
+Loaded frame 682 with 13187 points
+Loaded frame 683 with 13339 points
+Loaded frame 684 with 13149 points
+Loaded frame 685 with 13228 points
+Loaded frame 686 with 13052 points
+Loaded frame 687 with 13064 points
+Loaded frame 688 with 13067 points
+Loaded frame 689 with 13130 points
+Loaded frame 690 with 12905 points
+Loaded frame 691 with 12900 points
+Loaded frame 692 with 13079 points
+Loaded frame 693 with 13029 points
+Loaded frame 694 with 12986 points
+Loaded frame 695 with 13029 points
+Loaded frame 696 with 12978 points
+Loaded frame 697 with 12996 points
+Loaded frame 698 with 13056 points
+Loaded frame 699 with 12795 points
+Preloading frame 701/1000
+Loaded frame 700 with 12855 points
+Loaded frame 701 with 12950 points
+Loaded frame 702 with 12981 points
+Loaded frame 703 with 13093 points
+Loaded frame 704 with 13231 points
+Loaded frame 705 with 13069 points
+Loaded frame 706 with 13031 points
+Loaded frame 707 with 13178 points
+Loaded frame 708 with 13170 points
+Loaded frame 709 with 13232 points
+Loaded frame 710 with 13426 points
+Loaded frame 711 with 13407 points
+Loaded frame 712 with 13438 points
+Loaded frame 713 with 13641 points
+Loaded frame 714 with 13491 points
+Loaded frame 715 with 13527 points
+Loaded frame 716 with 13487 points
+Loaded frame 717 with 13406 points
+Loaded frame 718 with 13509 points
+Loaded frame 719 with 13613 points
+Loaded frame 720 with 13622 points
+Loaded frame 721 with 13693 points
+Loaded frame 722 with 13850 points
+Loaded frame 723 with 13732 points
+Loaded frame 724 with 13980 points
+Loaded frame 725 with 14111 points
+Loaded frame 726 with 13856 points
+Loaded frame 727 with 14032 points
+Loaded frame 728 with 14331 points
+Loaded frame 729 with 14244 points
+Loaded frame 730 with 14304 points
+Loaded frame 731 with 14466 points
+Loaded frame 732 with 14310 points
+Loaded frame 733 with 14364 points
+Loaded frame 734 with 14589 points
+Loaded frame 735 with 14335 points
+Loaded frame 736 with 14326 points
+Loaded frame 737 with 14521 points
+Loaded frame 738 with 14313 points
+Loaded frame 739 with 14174 points
+Loaded frame 740 with 14078 points
+Loaded frame 741 with 13920 points
+Loaded frame 742 with 14019 points
+Loaded frame 743 with 13910 points
+Loaded frame 744 with 13891 points
+Loaded frame 745 with 13971 points
+Loaded frame 746 with 13989 points
+Loaded frame 747 with 14079 points
+Loaded frame 748 with 14180 points
+Loaded frame 749 with 14234 points
+Loaded frame 750 with 14209 points
+Loaded frame 751 with 14289 points
+Loaded frame 752 with 14337 points
+Loaded frame 753 with 14426 points
+Loaded frame 754 with 14427 points
+Loaded frame 755 with 14499 points
+Loaded frame 756 with 14514 points
+Loaded frame 757 with 14501 points
+Loaded frame 758 with 14532 points
+Loaded frame 759 with 14488 points
+Loaded frame 760 with 14414 points
+Loaded frame 761 with 14459 points
+Loaded frame 762 with 14398 points
+Loaded frame 763 with 14378 points
+Loaded frame 764 with 14377 points
+Loaded frame 765 with 14573 points
+Loaded frame 766 with 14659 points
+Loaded frame 767 with 14625 points
+Loaded frame 768 with 14491 points
+Loaded frame 769 with 14521 points
+Loaded frame 770 with 14489 points
+Loaded frame 771 with 14324 points
+Loaded frame 772 with 14311 points
+Loaded frame 773 with 14209 points
+Loaded frame 774 with 14152 points
+Loaded frame 775 with 14234 points
+Loaded frame 776 with 14405 points
+Loaded frame 777 with 14241 points
+Loaded frame 778 with 14156 points
+Loaded frame 779 with 14339 points
+Loaded frame 780 with 14185 points
+Loaded frame 781 with 14369 points
+Loaded frame 782 with 14374 points
+Loaded frame 783 with 14251 points
+Loaded frame 784 with 14234 points
+Loaded frame 785 with 14357 points
+Loaded frame 786 with 14252 points
+Loaded frame 787 with 14153 points
+Loaded frame 788 with 14242 points
+Loaded frame 789 with 14254 points
+Loaded frame 790 with 14221 points
+Loaded frame 791 with 14213 points
+Loaded frame 792 with 14149 points
+Loaded frame 793 with 14074 points
+Loaded frame 794 with 14209 points
+Loaded frame 795 with 14000 points
+Loaded frame 796 with 14026 points
+Loaded frame 797 with 14067 points
+Loaded frame 798 with 13813 points
+Loaded frame 799 with 13971 points
+Preloading frame 801/1000
+Loaded frame 800 with 13912 points
+Loaded frame 801 with 13693 points
+Loaded frame 802 with 13650 points
+Loaded frame 803 with 13672 points
+Loaded frame 804 with 13783 points
+Loaded frame 805 with 13797 points
+Loaded frame 806 with 13798 points
+Loaded frame 807 with 13730 points
+Loaded frame 808 with 13775 points
+Loaded frame 809 with 13638 points
+Loaded frame 810 with 13586 points
+Loaded frame 811 with 13610 points
+Loaded frame 812 with 13732 points
+Loaded frame 813 with 13639 points
+Loaded frame 814 with 13630 points
+Loaded frame 815 with 13601 points
+Loaded frame 816 with 13596 points
+Loaded frame 817 with 13635 points
+Loaded frame 818 with 13578 points
+Loaded frame 819 with 13607 points
+Loaded frame 820 with 13608 points
+Loaded frame 821 with 13768 points
+Loaded frame 822 with 13534 points
+Loaded frame 823 with 13583 points
+Loaded frame 824 with 13714 points
+Loaded frame 825 with 13602 points
+Loaded frame 826 with 13663 points
+Loaded frame 827 with 13624 points
+Loaded frame 828 with 13651 points
+Loaded frame 829 with 13665 points
+Loaded frame 830 with 13697 points
+Loaded frame 831 with 13685 points
+Loaded frame 832 with 13635 points
+Loaded frame 833 with 13639 points
+Loaded frame 834 with 13741 points
+Loaded frame 835 with 13628 points
+Loaded frame 836 with 13648 points
+Loaded frame 837 with 13569 points
+Loaded frame 838 with 13741 points
+Loaded frame 839 with 13766 points
+Loaded frame 840 with 13526 points
+Loaded frame 841 with 13537 points
+Loaded frame 842 with 13627 points
+Loaded frame 843 with 13535 points
+Loaded frame 844 with 13495 points
+Loaded frame 845 with 13468 points
+Loaded frame 846 with 13417 points
+Loaded frame 847 with 13449 points
+Loaded frame 848 with 13622 points
+Loaded frame 849 with 13518 points
+Loaded frame 850 with 13358 points
+Loaded frame 851 with 13529 points
+Loaded frame 852 with 13538 points
+Loaded frame 853 with 13373 points
+Loaded frame 854 with 13492 points
+Loaded frame 855 with 13425 points
+Loaded frame 856 with 13248 points
+Loaded frame 857 with 13309 points
+Loaded frame 858 with 13199 points
+Loaded frame 859 with 13158 points
+Loaded frame 860 with 13137 points
+Loaded frame 861 with 12959 points
+Loaded frame 862 with 13038 points
+Loaded frame 863 with 13052 points
+Loaded frame 864 with 13060 points
+Loaded frame 865 with 13020 points
+Loaded frame 866 with 13090 points
+Loaded frame 867 with 13119 points
+Loaded frame 868 with 13113 points
+Loaded frame 869 with 13191 points
+Loaded frame 870 with 13040 points
+Loaded frame 871 with 12985 points
+Loaded frame 872 with 13003 points
+Loaded frame 873 with 12894 points
+Loaded frame 874 with 12847 points
+Loaded frame 875 with 12856 points
+Loaded frame 876 with 12931 points
+Loaded frame 877 with 12762 points
+Loaded frame 878 with 12848 points
+Loaded frame 879 with 12967 points
+Loaded frame 880 with 12756 points
+Loaded frame 881 with 12878 points
+Loaded frame 882 with 13226 points
+Loaded frame 883 with 13301 points
+Loaded frame 884 with 13259 points
+Loaded frame 885 with 13464 points
+Loaded frame 886 with 13496 points
+Loaded frame 887 with 13567 points
+Loaded frame 888 with 13608 points
+Loaded frame 889 with 13499 points
+Loaded frame 890 with 13482 points
+Loaded frame 891 with 13498 points
+Loaded frame 892 with 13456 points
+Loaded frame 893 with 13221 points
+Loaded frame 894 with 13359 points
+Loaded frame 895 with 13283 points
+Loaded frame 896 with 13247 points
+Loaded frame 897 with 13281 points
+Loaded frame 898 with 13174 points
+Loaded frame 899 with 13202 points
+Preloading frame 901/1000
+Loaded frame 900 with 13253 points
+Loaded frame 901 with 13117 points
+Loaded frame 902 with 13041 points
+Loaded frame 903 with 13064 points
+Loaded frame 904 with 12849 points
+Loaded frame 905 with 12815 points
+Loaded frame 906 with 12736 points
+Loaded frame 907 with 12708 points
+Loaded frame 908 with 12603 points
+Loaded frame 909 with 12615 points
+Loaded frame 910 with 12583 points
+Loaded frame 911 with 12383 points
+Loaded frame 912 with 12594 points
+Loaded frame 913 with 12503 points
+Loaded frame 914 with 12437 points
+Loaded frame 915 with 12248 points
+Loaded frame 916 with 12067 points
+Loaded frame 917 with 12096 points
+Loaded frame 918 with 12195 points
+Loaded frame 919 with 12067 points
+Loaded frame 920 with 11972 points
+Loaded frame 921 with 12391 points
+Loaded frame 922 with 12074 points
+Loaded frame 923 with 12239 points
+Loaded frame 924 with 12096 points
+Loaded frame 925 with 11957 points
+Loaded frame 926 with 11749 points
+Loaded frame 927 with 11556 points
+Loaded frame 928 with 11425 points
+Loaded frame 929 with 11275 points
+Loaded frame 930 with 11290 points
+Loaded frame 931 with 11254 points
+Loaded frame 932 with 11322 points
+Loaded frame 933 with 11556 points
+Loaded frame 934 with 11533 points
+Loaded frame 935 with 11526 points
+Loaded frame 936 with 11777 points
+Loaded frame 937 with 12012 points
+Loaded frame 938 with 12110 points
+Loaded frame 939 with 12115 points
+Loaded frame 940 with 12074 points
+Loaded frame 941 with 12205 points
+Loaded frame 942 with 12541 points
+Loaded frame 943 with 12473 points
+Loaded frame 944 with 12631 points
+Loaded frame 945 with 12698 points
+Loaded frame 946 with 12609 points
+Loaded frame 947 with 12847 points
+Loaded frame 948 with 13042 points
+Loaded frame 949 with 13088 points
+Loaded frame 950 with 13198 points
+Loaded frame 951 with 13433 points
+Loaded frame 952 with 13376 points
+Loaded frame 953 with 13476 points
+Loaded frame 954 with 13635 points
+Loaded frame 955 with 13688 points
+Loaded frame 956 with 13823 points
+Loaded frame 957 with 13883 points
+Loaded frame 958 with 13884 points
+Loaded frame 959 with 13981 points
+Loaded frame 960 with 14110 points
+Loaded frame 961 with 14029 points
+Loaded frame 962 with 14101 points
+Loaded frame 963 with 14319 points
+Loaded frame 964 with 14110 points
+Loaded frame 965 with 14183 points
+Loaded frame 966 with 14087 points
+Loaded frame 967 with 14058 points
+Loaded frame 968 with 14088 points
+Loaded frame 969 with 14259 points
+Loaded frame 970 with 14102 points
+Loaded frame 971 with 13882 points
+Loaded frame 972 with 14160 points
+Loaded frame 973 with 13979 points
+Loaded frame 974 with 13894 points
+Loaded frame 975 with 14180 points
+Loaded frame 976 with 14215 points
+Loaded frame 977 with 14121 points
+Loaded frame 978 with 14262 points
+Loaded frame 979 with 14305 points
+Loaded frame 980 with 14310 points
+Loaded frame 981 with 14429 points
+Loaded frame 982 with 14313 points
+Loaded frame 983 with 14364 points
+Loaded frame 984 with 14385 points
+Loaded frame 985 with 14309 points
+Loaded frame 986 with 14386 points
+Loaded frame 987 with 14466 points
+Loaded frame 988 with 14428 points
+Loaded frame 989 with 14294 points
+Loaded frame 990 with 14363 points
+Loaded frame 991 with 14355 points
+Loaded frame 992 with 14292 points
+Loaded frame 993 with 14406 points
+Loaded frame 994 with 14335 points
+Loaded frame 995 with 14279 points
+Loaded frame 996 with 14463 points
+Loaded frame 997 with 14395 points
+Loaded frame 998 with 14324 points
+Loaded frame 999 with 14486 points
+Preloaded 1000 point cloud frames into memory
+Initialized multi-frame point cloud manager with 卤50 frame window
+[2025-10-16T12:52:10Z ERROR wgpu::backend::wgpu_core] Handling wgpu errors as fatal by default
+
+thread 'main' panicked at C:\Users\64625\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-25.0.2\src\backend\wgpu_core.rs:1051:30:
+wgpu error: Validation Error
+
+Caused by:
+  In Device::create_shader_module, label = 'Multi-Frame Point Cloud Shader'
+    
+Shader 'Multi-Frame Point Cloud Shader' parsing error: unknown builtin: `point_size`
+  鈹屸攢 wgsl:8:14
+  鈹?8 鈹?    @builtin(point_size) point_size: f32,
+  鈹?             ^^^^^^^^^^ unknown builtin
+
+
+      unknown builtin: `point_size`
+
+
+stack backtrace:
+   0: std::panicking::begin_panic_handler
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:697
+   1: core::panicking::panic_fmt
+             at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\core\src\panicking.rs:75
+   2: wgpu::backend::wgpu_core::ContextWgpuCore::handle_error_inner
+   3: <wgpu::backend::wgpu_core::CoreDevice as wgpu::dispatch::DeviceInterface>::create_shader_module
+   4: web_splats::multiframe_pointcloud_renderer::MultiFramePointCloudRenderer::new
+   5: <*mut T as core::fmt::Debug>::fmt
+   6: wgpu::api::instance::Instance::create_surface
+   7: winit::platform_impl::windows::event_loop::runner::EventLoopRunner<T>::catch_unwind
+   8: winit::platform_impl::windows::event_loop::runner::EventLoopRunner<T>::send_event
+   9: winit::platform_impl::windows::event_loop::public_window_callback_inner::{{closure}}
+  10: winit::platform_impl::windows::event_loop::runner::EventLoopRunner<T>::catch_unwind
+  11: winit::platform_impl::windows::event_loop::public_window_callback
+  12: DispatchMessageW
+  13: DispatchMessageW
+  14: GetClassLongW
+  15: KiUserCallbackDispatcher
+  16: NtUserDispatchMessage
+  17: DispatchMessageW
+  18: <*mut T as core::fmt::Debug>::fmt
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+thread 'main' panicked at C:\Users\64625\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\wgpu-hal-25.0.2\src\vulkan\instance.rs:183:58:
+Trying to destroy a SurfaceSemaphores that is still in use by a SurfaceTexture
+stack backtrace:
+   0:     0x7ff6ffd618a2 - std::backtrace_rs::backtrace::win64::trace
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\..\..\backtrace\src\backtrace\win64.rs:85
+   1:     0x7ff6ffd618a2 - std::backtrace_rs::backtrace::trace_unsynchronized
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\..\..\backtrace\src\backtrace\mod.rs:66
+   2:     0x7ff6ffd618a2 - std::sys::backtrace::_print_fmt
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\sys\backtrace.rs:66
+   3:     0x7ff6ffd618a2 - std::sys::backtrace::impl$0::print::impl$0::fmt
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\sys\backtrace.rs:39
+   4:     0x7ff6ffd78c7b - core::fmt::rt::Argument::fmt
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\core\src\fmt\rt.rs:181
+   5:     0x7ff6ffd78c7b - core::fmt::write
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\core\src\fmt\mod.rs:1446
+   6:     0x7ff6ffd5e137 - std::io::default_write_fmt
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\io\mod.rs:639
+   7:     0x7ff6ffd5e137 - std::io::Write::write_fmt<std::sys::stdio::windows::Stderr>
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\io\mod.rs:1914
+   8:     0x7ff6ffd616e5 - std::sys::backtrace::BacktraceLock::print
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\sys\backtrace.rs:42
+   9:     0x7ff6ffd6406c - std::panicking::default_hook::closure$0
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:300
+  10:     0x7ff6ffd63e02 - std::panicking::default_hook
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:327
+  11:     0x7ff6ffd64c4f - std::panicking::rust_panic_with_hook
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:833
+  12:     0x7ff6ffd649e9 - std::panicking::begin_panic_handler::closure$0
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:706
+  13:     0x7ff6ffd61faf - std::sys::backtrace::__rust_end_short_backtrace<std::panicking::begin_panic_handler::closure_env$0,never$>
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\sys\backtrace.rs:168
+  14:     0x7ff6ffd645ee - std::panicking::begin_panic_handler
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:697
+  15:     0x7ff6ffdd2f61 - core::panicking::panic_fmt
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\core\src\panicking.rs:75
+  16:     0x7ff6ffdd2f3c - core::panicking::panic_display
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\core\src\panicking.rs:269
+  17:     0x7ff6ffdd2f3c - core::option::expect_failed
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\core\src\option.rs:2049
+  18:     0x7ff6ffa771ce - wgpu_hal::vulkan::device::<impl wgpu_hal::Device for wgpu_hal::vulkan::Device>::tlas_instance_to_bytes::h08930acd55e18ad5
+  19:     0x7ff6ffa7bd63 - wgpu_hal::vulkan::instance::<impl wgpu_hal::Surface for wgpu_hal::vulkan::Surface>::unconfigure::h2f3527a4f0d6da80
+  20:     0x7ff6ff978db7 - <wgpu_core::instance::Surface as core::ops::drop::Drop>::drop::h5e390758f969f5a0
+  21:     0x7ff6ff9132c6 - alloc::sync::Arc<T,A>::drop_slow::h21fd042050eb232e
+  22:     0x7ff6ff933fbc - wgpu_core::instance::<impl wgpu_core::global::Global>::surface_drop::habaeb2e2e01aa459
+  23:     0x7ff6ff8de4c2 - alloc::sync::Arc<T,A>::drop_slow::h634ee050c9f1ab6a
+  24:     0x7ff6ff5efca9 - core::ptr::drop_in_place<egui::ui_builder::UiBuilder>::hc3addabaf00e2df2
+  25:     0x7ff6ff64163e - core::ptr::drop_in_place<serde_json::error::ErrorCode>::h62e464ce01b3bdba
+  26:     0x7ff6ff5b3a88 - core::ptr::drop_in_place<alloc::boxed::Box<dyn core::error::Error+core::marker::Sync+core::marker::Send>>::h4ac2c96e73b9f6ad
+  27:     0x7ff6ff7bf0d5 - winit::platform_impl::windows::event_loop::runner::EventLoopRunner<T>::catch_unwind::h93ae8388d54214e6
+  28:     0x7ff895e70430 - _CxxFrameHandler3
+  29:     0x7ff895e63acd - is_exception_typeof
+  30:     0x7ff895e62ca0 - is_exception_typeof
+  31:     0x7ff895e70241 - _CxxFrameHandler3
+  32:     0x7ff8d2cf50cf - _chkstk
+  33:     0x7ff8d2c70154 - RtlUnwindEx
+  34:     0x7ff895e6fdae - _C_specific_handler
+  35:     0x7ff895e618f2 - is_exception_typeof
+  36:     0x7ff895e61d34 - is_exception_typeof
+  37:     0x7ff895e62dc3 - is_exception_typeof
+  38:     0x7ff895e70241 - _CxxFrameHandler3
+  39:     0x7ff8d2cf504f - _chkstk
+  40:     0x7ff8d2c6e866 - RtlFindCharInUnicodeString
+  41:     0x7ff8d2ca4945 - RtlRaiseException
+  42:     0x7ff8d03cfabc - RaiseException
+  43:     0x7ff895e652c7 - CxxThrowException
+  44:     0x7ff6ffd6a4d0 - panic_unwind::imp::panic
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\panic_unwind\src\seh.rs:355
+  45:     0x7ff6ffd6a4d0 - panic_unwind::__rust_start_panic
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\panic_unwind\src\lib.rs:103
+  46:     0x7ff6ffd64f75 - std::panicking::rust_panic
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:894
+  47:     0x7ff6ffd64cc7 - std::panicking::rust_panic_with_hook
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:858
+  48:     0x7ff6ffd649e9 - std::panicking::begin_panic_handler::closure$0
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:706
+  49:     0x7ff6ffd61faf - std::sys::backtrace::__rust_end_short_backtrace<std::panicking::begin_panic_handler::closure_env$0,never$>
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\sys\backtrace.rs:168
+  50:     0x7ff6ffd645ee - std::panicking::begin_panic_handler
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:697
+  51:     0x7ff6ffdd2f61 - core::panicking::panic_fmt
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\core\src\panicking.rs:75
+  52:     0x7ff6ffd9bc2e - wgpu::backend::wgpu_core::ContextWgpuCore::handle_error_inner::hb4a643a6ab9c2218
+  53:     0x7ff6ff8f5641 - <wgpu::backend::wgpu_core::CoreDevice as wgpu::dispatch::DeviceInterface>::create_shader_module::hd2dff7bbf503c945
+  54:     0x7ff6ff67d4e7 - web_splats::multiframe_pointcloud_renderer::MultiFramePointCloudRenderer::new::hd28be19c594703e3
+  55:     0x7ff6ff64912f - <*mut T as core::fmt::Debug>::fmt::h61fc93b740a31326
+  56:     0x7ff6ff645783 - wgpu::api::instance::Instance::create_surface::hf296648e09f5e382
+  57:     0x7ff6ff7befae - winit::platform_impl::windows::event_loop::runner::EventLoopRunner<T>::catch_unwind::h93ae8388d54214e6
+  58:     0x7ff6ff7bf803 - winit::platform_impl::windows::event_loop::runner::EventLoopRunner<T>::send_event::hd0b360e519d8acf6
+  59:     0x7ff6ff7c0ea4 - winit::platform_impl::windows::event_loop::public_window_callback_inner::{{closure}}::h72b876556d7481f1
+  60:     0x7ff6ff7bed1c - winit::platform_impl::windows::event_loop::runner::EventLoopRunner<T>::catch_unwind::h93ae8388d54214e6
+  61:     0x7ff6ff7b01fd - winit::platform_impl::windows::event_loop::public_window_callback::ha403717372622914
+  62:     0x7ff8d0d989a1 - DispatchMessageW
+  63:     0x7ff8d0d9865c - DispatchMessageW
+  64:     0x7ff8d0da3b9d - GetClassLongW
+  65:     0x7ff8d2cf3fe4 - KiUserCallbackDispatcher
+  66:     0x7ff8d07a1ad4 - NtUserDispatchMessage
+  67:     0x7ff8d0d98544 - DispatchMessageW
+  68:     0x7ff6ff64e3dc - <*mut T as core::fmt::Debug>::fmt::h61fc93b740a31326
+  69:     0x7ff6ff62ba86 - std::sys::backtrace::__rust_begin_short_backtrace::h1ae242f2ebc15ef5
+  70:     0x7ff6ff66d1ba - std::rt::lang_start::{{closure}}::h577223c0e461b8de
+  71:     0x7ff6ffd549ec - std::rt::lang_start_internal::closure$0
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\rt.rs:168
+  72:     0x7ff6ffd549ec - std::panicking::try::do_call
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:589
+  73:     0x7ff6ffd549ec - std::panicking::try
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panicking.rs:552
+  74:     0x7ff6ffd549ec - std::panic::catch_unwind
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\panic.rs:359
+  75:     0x7ff6ffd549ec - std::rt::lang_start_internal
+                               at /rustc/6b00bc3880198600130e1cf62b8f8a93494488cc/library\std\src\rt.rs:164
+  76:     0x7ff6ff64f59c - main
+  77:     0x7ff6ffd80aac - invoke_main
+                               at D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:78
+  78:     0x7ff6ffd80aac - __scrt_common_main_seh
+                               at D:\a\_work\1\s\src\vctools\crt\vcstartup\src\startup\exe_common.inl:288
+  79:     0x7ff8d18a257d - BaseThreadInitThunk
+  80:     0x7ff8d2caaf28 - RtlUserThreadStart

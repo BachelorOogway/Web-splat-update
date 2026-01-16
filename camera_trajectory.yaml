@@ -1,0 +1,30 @@
+# Camera trajectory configuration file
+# Simple list of camera transforms
+
+- timestamp: 0.0
+  position: [0.0, 0.0, 5.0]
+  rotation: [0.0, 0.0, 0.0, 1.0]  # quaternion [x, y, z, w]
+
+- timestamp: 1.0
+  position: [2.0, 0.0, 5.0]
+  rotation: [0.0, -0.2588, 0.0, 0.9659]
+
+- timestamp: 2.0
+  position: [3.0, 1.0, 4.0]
+  rotation: [-0.1305, -0.3536, 0.0507, 0.9239]
+
+- timestamp: 3.0
+  position: [2.0, 2.0, 3.0]
+  rotation: [-0.2500, -0.4330, 0.1250, 0.8660]
+
+- timestamp: 4.0
+  position: [0.0, 2.0, 2.0]
+  rotation: [-0.3536, -0.3536, 0.3536, 0.7071]
+
+- timestamp: 5.0
+  position: [-1.0, 1.0, 3.0]
+  rotation: [-0.1830, 0.1830, 0.6830, 0.6830]
+
+- timestamp: 6.0
+  position: [0.0, 0.0, 5.0]
+  rotation: [0.0, 0.0, 0.0, 1.0]

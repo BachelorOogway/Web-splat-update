@@ -68,6 +68,9 @@ pub struct PointCloud {
     mip_splatting: Option<bool>,
     kernel_size: Option<f32>,
     background_color: Option<wgpu::Color>,
+    
+    // Store point positions for raycasting
+    point_positions: Vec<Point3<f32>>,
 }
 
 impl Debug for PointCloud {
@@ -98,6 +101,17 @@ impl PointCloud {
                 resource: splat_2d_buffer.as_entire_binding(),
             }],
         });
+
+        // Store raw gaussian data for raycast functionality
+        let raw_gaussians = if pc.compressed() {
+            // For compressed data, convert to positions
+            let compressed_gaussians: &[GaussianCompressed] = bytemuck::cast_slice(pc.gaussian_buffer());
+            compressed_gaussians.iter().map(|g| Point3::new(g.xyz.x.to_f32(), g.xyz.y.to_f32(), g.xyz.z.to_f32())).collect()
+        } else {
+            // For uncompressed data
+            let gaussians: &[Gaussian] = bytemuck::cast_slice(pc.gaussian_buffer());
+            gaussians.iter().map(|g| Point3::new(g.xyz.x.to_f32(), g.xyz.y.to_f32(), g.xyz.z.to_f32())).collect()
+        };
 
         let vertex_buffer = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("3d gaussians buffer"),
@@ -178,6 +192,7 @@ impl PointCloud {
                 b: c[2] as f64,
                 a: 1.,
             }),
+            point_positions: raw_gaussians,
         })
     }
 
@@ -195,6 +210,10 @@ impl PointCloud {
 
     pub fn bbox(&self) -> &Aabb<f32> {
         &self.bbox
+    }
+
+    pub fn point_positions(&self) -> &[Point3<f32>] {
+        &self.point_positions
     }
 
     pub(crate) fn bind_group(&self) -> &wgpu::BindGroup {

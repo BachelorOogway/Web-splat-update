@@ -153,17 +153,52 @@
 </head>
 
 <body>
+    <div id="debug-console" style="position:absolute; top:0; left:0; width:100%; max-height:50%; overflow:auto; color:lime; background:rgba(0,0,0,0.5); z-index:9999; pointer-events:none; font-family:monospace; white-space:pre-wrap;"></div>
+    <script>
+        (function() {
+            var oldLog = console.log;
+            var oldError = console.error;
+            var debugConsole = document.getElementById('debug-console');
+            function logToScreen(msg, color) {
+                var div = document.createElement('div');
+                div.style.color = color || 'lime';
+                div.textContent = msg;
+                debugConsole.appendChild(div);
+                oldLog.apply(console, arguments);
+            }
+            console.log = function() {
+                logToScreen([].slice.call(arguments).join(' '));
+            };
+            console.error = function() {
+                logToScreen([].slice.call(arguments).join(' '), 'red');
+                oldError.apply(console, arguments);
+            };
+            window.onerror = function(msg, url, lineNo, columnNo, error) {
+                logToScreen('Global Error: ' + msg + ' @ ' + url + ':' + lineNo, 'red');
+                return false;
+            };
+        })();
+    </script>
     <script type="module">
 
         async function checkWebGPU() {
+            console.log("Checking WebGPU support...");
             if (!navigator.gpu) {
+                console.error("navigator.gpu is undefined");
                 return false;
             }
             try {
                 let adapter = await navigator.gpu.requestAdapter()
+                if (!adapter) {
+                    console.error("requestAdapter returned null");
+                    return false;
+                }
+                console.log("Adapter found:", adapter.info);
                 let device = await adapter.requestDevice();
+                console.log("Device requested successfully");
                 return true
             } catch (e) {
+                console.error("WebGPU error:", e);
                 return false;
             }
         }
@@ -173,12 +208,15 @@
             throw Error("WebGPU not supported.");
         }
 
+        console.log("Importing Wasm module...");
         import init, { run_wasm } from "./web_splats.js";
         let init_promise = init();
+        console.log("Wasm init promise created");
 
         let params = new URLSearchParams(window.location.search);
         let scene_file = params.get("scene");
         let pc_file = params.get("file");
+        console.log("Params:", {scene_file, pc_file});
 
 
         function withProgress(response) {
@@ -219,20 +257,31 @@
         } else {
             try {
                 document.getElementById("spinner").style.display = "flex";
+                console.log("Fetching PC file:", pc_file);
                 let pc_promise = fetch(pc_file).then(withProgress).then(response => response.arrayBuffer()).then(data => new Uint8Array(data));
                 var scene_promise = Promise.resolve(null);
                 if (scene_file) {
+                    console.log("Fetching Scene file:", scene_file);
                     scene_promise = fetch(scene_file, {
                         headers: {
                             'Accept': 'application/json',
                         }
-                    }).then(r => r.arrayBuffer()).then(data => new Uint8Array(data))
+                    }).then(r => {
+                        if (!r.ok) throw new Error("Scene fetch failed: " + r.status);
+                        return r.arrayBuffer();
+                    }).then(data => new Uint8Array(data))
                 }
 
+                console.log("Waiting for downloads...");
                 let [pc_data, scene_data] = await Promise.all([pc_promise, scene_promise]);
+                console.log("Downloads complete. PC size:", pc_data.length, "Scene size:", scene_data ? scene_data.length : "null");
+                
+                console.log("Waiting for Wasm init...");
                 await init_promise;
+                console.log("Wasm initialized. Running run_wasm...");
                 run_wasm(pc_data, scene_data, pc_file, scene_file);
             } catch (e) {
+                console.error("Error in main loop:", e);
                 document.getElementById("spinner").style.display = "none";
                 let errorPane = document.getElementById("loading-error");
                 errorPane.style.display = "flex";

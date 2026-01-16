@@ -41,6 +41,8 @@ futures-intrusive = "0.5.0"
 splines = { features = [
     "cgmath",
 ], git = "https://github.com/KeKsBoTer/splines" }
+serde_yaml = "0.9"
+chrono = { version = "0.4", features = ["serde"] }
 
 [dev-dependencies]
 wasm-bindgen-cli = "0.2.100"
@@ -53,6 +55,9 @@ crate-type = ["cdylib", "rlib"]
 name = "viewer"
 
 [[bin]]
+name = "camera_trajectory"
+
+[[bin]]
 name = "video"
 required-features = ["video"]
 
@@ -62,6 +67,9 @@ video = []
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 pollster = { version = "0.4.0", features = ["macro"] }
+ndarray = "0.16"
+npy = "0.4"
+ndarray-npy = "0.9"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 
@@ -72,9 +80,24 @@ wasm-bindgen-futures = "0.4.42"
 console_log = "1"
 log = "0.4"
 web-time = "1.1.0"
-web-sys = { version = "0.3.69" }
+web-sys = { version = "0.3.69", features = [
+    "console",
+    "Window",
+    "Document",
+    "Element",
+    "Headers",
+    "Request",
+    "RequestInit",
+    "RequestMode",
+    "Response",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "Blob",
+    "Url"
+] }
+js-sys = "0.3.69"
 
 [profile.web-release]
 inherits = "release"
-opt-level = "s"
-strip = "debuginfo"
+debug = true
+strip = "none"

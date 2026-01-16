@@ -13,7 +13,38 @@ impl EguiWGPU {
         output_format: wgpu::TextureFormat,
         window: &winit::window::Window,
     ) -> Self {
-        let ctx = Default::default();
+        let ctx = egui::Context::default();
+
+        #[cfg(windows)]
+        {
+            // Attempt to load a system font that supports CJK characters
+            // Fallback chain: Microsoft YaHei -> SimSun -> Default (English only usually)
+            let font_candidates = ["C:\\Windows\\Fonts\\msyh.ttc", "C:\\Windows\\Fonts\\simsun.ttc"];
+            
+            for font_path in font_candidates {
+                let path = std::path::Path::new(font_path);
+                if path.exists() {
+                     if let Ok(data) = std::fs::read(path) {
+                        let mut fonts = egui::FontDefinitions::default();
+                        fonts.font_data.insert(
+                            "system_fallback".to_owned(),
+                            egui::FontData::from_owned(data).into(),
+                        );
+                        
+                        if let Some(family) = fonts.families.get_mut(&egui::FontFamily::Proportional) {
+                            family.insert(0, "system_fallback".to_owned());
+                        }
+                        if let Some(family) = fonts.families.get_mut(&egui::FontFamily::Monospace) {
+                            family.push("system_fallback".to_owned());
+                        }
+                        
+                        ctx.set_fonts(fonts);
+                        break; // Found and loaded a valid font
+                     }
+                }
+            }
+        }
+
         Self {
             winit: egui_winit::State::new(ctx, ViewportId::ROOT, window, None, None,None),
             renderer: egui_wgpu::Renderer::new(device, output_format, None, 1,false),

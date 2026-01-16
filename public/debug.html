@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Web-Splat Debug</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #222; /* Slightly lighter than black to distinguish */
+            color: white;
+            font-family: monospace;
+            margin: 0;
+        }
+        #debug-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+            white-space: pre-wrap;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.8);
+        }
+        .log-info { color: #4CAF50; }
+        .log-error { color: #f44336; font-weight: bold; }
+        .log-warn { color: #ff9800; }
+        
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-display" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2000; font-size: 24px;"></div>
+    <div id="spinner" style="display: none;"></div>
+    <div id="debug-overlay">Initializing Debug Console...<br></div>
+    
+    <script>
+        const debugEl = document.getElementById('debug-overlay');
+        function log(msg, type='info') {
+            const line = document.createElement('div');
+            line.className = `log-${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            debugEl.appendChild(line);
+            // Avoid infinite loop if we hook console.log
+            if (window.originalConsole) {
+                window.originalConsole[type === 'error' ? 'error' : 'log'](msg);
+            } else {
+                console[type === 'error' ? 'error' : 'log'](msg);
+            }
+        }
+
+        // Hook console.log to capture Rust output
+        window.originalConsole = { log: console.log, error: console.error, warn: console.warn };
+        console.log = (msg) => log(msg, 'info');
+        console.error = (msg) => log(msg, 'error');
+        console.warn = (msg) => log(msg, 'warn');
+        
+        window.onerror = (msg, url, line) => log(`Global Error: ${msg} @ ${line}`, 'error');
+        window.onunhandledrejection = (e) => log(`Unhandled Rejection: ${e.reason}`, 'error');
+        
+        log("Script loaded. Waiting for module...");
+    </script>
+
+    <script type="module">
+        try {
+            log("Module script started.");
+            // Add timestamp to force reload
+            const { default: init, run_wasm, init_logging, run_test } = await import("./web_splats.js?t=" + Date.now());
+            log("Imports complete.");
+            
+            await main(init, run_wasm, init_logging, run_test);
+        } catch (e) {
+            log(`Module Import Error: ${e.message}`, 'error');
+        }
+
+        async function main(init, run_wasm, init_logging, run_test) {
+            log("Starting main function...");
+            
+            // 1. Check WebGPU
+            if (!navigator.gpu) {
+                log("WebGPU not supported by browser", 'error');
+                return;
+            }
+            
+            try {
+                const adapter = await navigator.gpu.requestAdapter();
+                if (!adapter) {
+                    log("No WebGPU adapter found", 'error');
+                    return;
+                }
+                log(`WebGPU Adapter: ${adapter.info.vendor} ${adapter.info.architecture}`);
+                const device = await adapter.requestDevice();
+                log("WebGPU Device acquired");
+            } catch (e) {
+                log(`WebGPU Init Error: ${e.message}`, 'error');
+                return;
+            }
+
+            // 2. Parse URL Params
+            const params = new URLSearchParams(window.location.search);
+            const pc_file = params.get("file");
+            const scene_file = params.get("scene");
+            
+            log(`Params: file=${pc_file}, scene=${scene_file}`);
+
+            if (!pc_file) {
+                log("No file parameter provided. Please add ?file=... to URL", 'warn');
+                log("Example: debug.html?file=innowall/point_cloud.ply&scene=innowall/cameras.json", 'warn');
+                return;
+            }
+
+            // 3. Init Wasm FIRST
+            try {
+                log("Initializing Wasm...");
+                await init();
+                log("Wasm Initialized.");
+                
+                log("Initializing Rust Logging...");
+                init_logging();
+                log("Rust Logging Initialized.");
+
+                log("TEST: Calling run_test()...");
+                await run_test();
+                log("TEST: run_test() success.");
+            } catch (e) {
+                log(`Wasm Init Failed: ${e.message}`, 'error');
+                return;
+            }
+
+            // 4. Download Files
+            try {
+                log(`Downloading ${pc_file}...`);
+                const pcResp = await fetch(pc_file);
+                if (!pcResp.ok) throw new Error(`Failed to fetch PC: ${pcResp.status}`);
+                
+                log("Reading PC buffer...");
+                const pcBuffer = await pcResp.arrayBuffer();
+                log(`PC Buffer read: ${(pcBuffer.byteLength / 1024 / 1024).toFixed(2)} MB`);
+                
+                log("Creating Uint8Array for PC...");
+                const pcData = new Uint8Array(pcBuffer);
+                log("PC Data ready.");
+
+                let sceneData = null;
+                if (scene_file) {
+                    log(`Downloading ${scene_file}...`);
+                    const sceneResp = await fetch(scene_file);
+                    if (!sceneResp.ok) throw new Error(`Failed to fetch Scene: ${sceneResp.status}`);
+                    sceneData = new Uint8Array(await sceneResp.arrayBuffer());
+                    log(`Scene Loaded: ${sceneData.length} bytes`);
+                }
+
+                log("Running viewer...");
+                
+                // Hide debug overlay partially to see canvas
+                debugEl.style.height = "200px";
+                debugEl.style.overflow = "auto";
+                
+                log("TEST MODE: Calling run_wasm() with REAL DATA (Minimal Rust)...");
+                await run_wasm(pcData, sceneData || new Uint8Array(0), pc_file, scene_file);
+                log("Viewer started!");
+
+            } catch (e) {
+                log(`Runtime Error: ${e.message}`, 'error');
+                if (e.cause) log(`Cause: ${e.cause}`, 'error');
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
